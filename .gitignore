@@ -1,0 +1,14 @@
+# Build output
+core/target/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+.idea/
+*.iml
+
+# Prebuilt native libraries (cross-compile from core/ per README)
+android/app/src/main/jniLibs/
+
+# Local release artifacts (uploaded to GitHub Releases)
+dist/

@@ -1,0 +1,61 @@
+[package]
+name = "nyx-core"
+version = "0.1.0"
+edition = "2021"
+description = "Nyx: post-quantum, metadata-resistant P2P messenger core (hybrid PQ ratchet, Sphinx mixnet, iroh, Tor)"
+license = "MIT OR Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+blake3 = "1.8"
+chacha20poly1305 = { version = "0.11", features = ["alloc", "getrandom"] }
+ed25519-dalek = "3"
+x25519-dalek = { version = "3", features = ["static_secrets"] }
+ml-kem = { version = "0.3", features = ["getrandom"] }
+ml-dsa = "0.1"
+argon2 = "0.6"
+getrandom = "0.4"
+zeroize = { version = "1", features = ["derive"] }
+thiserror = "2"
+base64 = "0.22"
+reed-solomon-erasure = "6"
+
+# Optional: real networking (iroh + Tor via Arti). Feature `net`.
+iroh = { version = "1.7", optional = true }
+arti-client = { version = "0.49", default-features = false, features = ["tokio", "rustls", "compression", "onion-service-client", "onion-service-service"], optional = true }
+tor-hsservice = { version = "0.49", optional = true }
+tor-cell = { version = "0.49", optional = true }
+tor-rtcompat = { version = "0.49", features = ["tokio"], optional = true }
+safelog = { version = "0.10", features = ["full"], optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "net", "io-util"], optional = true }
+futures = { version = "0.3", optional = true }
+serde_json = { version = "1", optional = true }
+# Arti's tor-dirmgr pulls in rusqlite; force a bundled SQLite (no system libsqlite3 on Android).
+rusqlite = { version = "0.42", features = ["bundled"], optional = true }
+# Optional: Android JNI bindings. Feature `jni` (implies `net`).
+jni = { version = "0.21", optional = true }
+
+[features]
+default = []
+net = [
+    "dep:iroh",
+    "dep:arti-client",
+    "dep:tor-hsservice",
+    "dep:tor-cell",
+    "dep:tor-rtcompat",
+    "dep:safelog",
+    "dep:tokio",
+    "dep:futures",
+    "dep:serde_json",
+    "dep:rusqlite",
+]
+jni = ["net", "dep:jni"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

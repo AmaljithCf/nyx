@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer onion/orbit layer (secondary violet) -->
+    <path
+        android:pathData="M73.28,31.02 A30,30 0 0,1 73.28,76.98"
+        android:strokeColor="#E6C4B5FD"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round" />
+
+    <!-- Inner onion layer -->
+    <path
+        android:pathData="M39.86,70.85 A22,22 0 0,1 39.86,37.15"
+        android:strokeColor="#73C4B5FD"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+
+    <!-- Crescent moon (primary cyan), evenOdd cuts the upper-right circle -->
+    <path
+        android:fillColor="#FF7DD3FC"
+        android:fillType="evenOdd"
+        android:pathData="M25,54 a25,25 0 1,0 50,0 a25,25 0 1,0 -50,0 z M40,45 a21,21 0 1,0 42,0 a21,21 0 1,0 -42,0 z" />
+
+    <!-- Star / node dot (tertiary green) -->
+    <path
+        android:fillColor="#FF86EFAC"
+        android:pathData="M63,37 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 z" />
+</vector>
